@@ -16,3 +16,12 @@
 #app #managerInputs .manager-input-panel label{min-width:0!important}
 @media(min-width:900px){#app #managerInputs .manager-input-panel .simple-manager-form{grid-template-columns:minmax(180px,.7fr) minmax(0,3fr)!important;align-items:start!important}#app #managerInputs .manager-input-panel .simple-manager-form>label{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 40px!important;gap:5px!important}#app #managerInputs .manager-input-panel .simple-manager-fields{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 @media(max-width:480px){#app #managerInputs .manager-input-panel{padding:12px!important}#app #managerInputs .manager-input-panel .panel-titlebar h3{font-size:17px!important}#app #managerInputs .manager-input-panel .simple-manager-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}#app #managerInputs .manager-input-panel .simple-manager-fields>label{font-size:11px!important;grid-template-rows:minmax(34px,auto) 38px!important}#app #managerInputs .manager-input-panel .simple-manager-fields>label input{height:38px!important;min-height:38px!important}}
+
+
+/* Creative Executive manager inputs */
+body.creative-executive #app #managerInputs .manager-input-panel{background:#fff!important;border-color:#e8ebef!important;border-radius:17px!important;box-shadow:0 5px 18px rgba(32,38,51,.035)!important;color:#202633!important}
+body.creative-executive #app #managerInputs .manager-input-row{background:#fff!important;border-color:#e8ebef!important;border-radius:12px!important}
+body.creative-executive #app #managerInputs .manager-input-row input,body.creative-executive #app #managerInputs .manager-input-row select{background:#fff!important;color:#202633!important;border-color:#dfe3e9!important}
+body.creative-executive #app #managerInputs .manager-input-row input:disabled{background:#f8f9fb!important;color:#59616d!important}
+body.creative-executive #app #managerInputs table th{background:#f3eef9!important;color:#654b83!important}body.creative-executive #app #managerInputs table td{background:#fff!important;color:#29313d!important}body.creative-executive #app #managerInputs table tr:nth-child(even) td{background:#fafbfc!important}
+body.creative-executive #app #managerInputs .manager-input-panel h2,body.creative-executive #app #managerInputs .manager-input-panel h3{color:#202633!important}
