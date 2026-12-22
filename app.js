@@ -206,7 +206,7 @@ function exportCommunityCsv(rows){
  const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="community-reports.csv";a.click();URL.revokeObjectURL(url);
 }
 
-function applyRoleVisibility(){const admin=profile?.role==="admin";["checklistMonthlyAdmin","monthlyTargetAdmin","checklistAdminPanel","visuals","averageCheckAdmin"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("hidden",!admin)});["progressHero","branchTargets","branchChecklist","googleReviews"].forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});const opener=$("panelLayoutOpen");if(opener)opener.classList.remove("hidden")}
+function applyRoleVisibility(){const admin=profile?.role==="admin";const nav=document.querySelector(".app-nav"),layout=document.querySelector(".workspace-layout");if(nav)nav.classList.toggle("hidden",!admin);if(layout)layout.classList.toggle("workspace-no-nav",!admin);["checklistMonthlyAdmin","monthlyTargetAdmin","checklistAdminPanel","visuals","averageCheckAdmin"].forEach(id=>{const el=$(id);if(el)el.classList.toggle("hidden",!admin)});["progressHero","branchTargets","branchChecklist","googleReviews"].forEach(id=>{const el=$(id);if(el)el.classList.remove("hidden")});const opener=$("panelLayoutOpen");if(opener)opener.classList.remove("hidden")}
 function renderBranchComparison(){
  const root=$("visuals");if(!root||profile?.role!=="admin")return;
  const month=root.querySelector("#branchCompareMonth")?.value||egyptDate().slice(0,7),metric=root.querySelector("#branchCompareMetric")?.value||"sales";
