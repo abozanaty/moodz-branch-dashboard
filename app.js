@@ -543,6 +543,18 @@ async function renderMonthlyArchiveAdmin(){
 }
 
 setupWorkspaceNav();
+
+function setupWorkspaceNav(){
+ const nav=document.querySelector(".app-nav");if(!nav||nav.dataset.accordionReady)return;nav.dataset.accordionReady="1";
+ nav.addEventListener("click",event=>{
+  const toggle=event.target.closest(".app-nav-toggle");
+  if(toggle){const group=toggle.closest(".app-nav-group"),open=!group.classList.contains("is-expanded");nav.querySelectorAll(".app-nav-group").forEach(item=>{item.classList.remove("is-expanded");item.querySelector(".app-nav-toggle")?.setAttribute("aria-expanded","false")});if(open){group.classList.add("is-expanded");toggle.setAttribute("aria-expanded","true")}return}
+  const link=event.target.closest(".app-nav-submenu a");if(!link)return;
+  nav.querySelectorAll(".app-nav-submenu a").forEach(a=>a.classList.toggle("is-active",a===link));
+  nav.querySelectorAll(".app-nav-group").forEach(group=>{const active=group.contains(link);group.classList.toggle("is-expanded",active);group.querySelector(".app-nav-toggle")?.setAttribute("aria-expanded",String(active))});
+ });
+}
+
 start();
 setupUserZoom();
 applyLanguage();
