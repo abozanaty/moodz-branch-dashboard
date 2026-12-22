@@ -1518,3 +1518,131 @@ body.creative-executive #app .admin-manager-table-wrap{display:none!important}
  body.creative-executive #app .manager-branch-cards{grid-template-columns:1fr!important}
  body.creative-executive #app .manager-branch-card-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+
+/* M-Daily density + contrast correction (Dec 2026) */
+#app .panel-collapse-toggle{display:none!important}
+#app .panel-collapse-content,
+#app .panel-collapse-content.collapsed{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important}
+#app .md-panel-collapsed>.panel-collapse-content{display:block!important;height:auto!important;padding:0!important}
+
+/* Branch target progress: compact horizontal rows, not oversized cards */
+#app #branchTargets .md-target-grid{display:flex!important;flex-direction:column!important;gap:0!important}
+#app #branchTargets .md-target-card{
+ display:grid!important;grid-template-columns:minmax(135px,190px) minmax(220px,1fr) minmax(230px,320px);
+ grid-template-areas:"head numbers google" "head track google" "head remaining google";
+ align-items:center!important;column-gap:16px!important;row-gap:4px!important;
+ padding:9px 12px!important;margin:0!important;border:0!important;border-bottom:1px solid #e3ebf5!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:58px!important;color:#23344d!important;
+}
+#app #branchTargets .md-target-card:last-child{border-bottom:0!important}
+#app #branchTargets .md-target-head{grid-area:head;display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:3px!important}
+#app #branchTargets .md-target-head h4{margin:0!important;color:#1e3555!important;font-size:13px!important}
+#app #branchTargets .md-target-percent{color:#2878e5!important;font-weight:800!important;font-size:12px!important}
+#app #branchTargets .md-target-numbers{grid-area:numbers;display:flex!important;gap:20px!important;justify-content:flex-start!important}
+#app #branchTargets .md-target-numbers>div{display:flex!important;gap:5px!important;align-items:baseline!important;flex-wrap:wrap}
+#app #branchTargets .md-target-numbers small,
+#app #branchTargets .md-target-remaining{color:#718096!important;font-size:10px!important}
+#app #branchTargets .md-target-numbers strong{color:#263b58!important;font-size:12px!important}
+#app #branchTargets .md-target-track{grid-area:track;height:6px!important;background:#e7eff9!important;border-radius:20px!important;overflow:hidden}
+#app #branchTargets .md-target-track i{background:linear-gradient(90deg,#398cf0,#72b4fb)!important;border-radius:20px!important}
+#app #branchTargets .md-target-remaining{grid-area:remaining;margin:0!important}
+#app #branchTargets .md-target-google{grid-area:google;display:grid!important;grid-template-columns:1fr 1fr;gap:3px 10px!important;padding-inline-start:12px!important;border-inline-start:1px solid #e3ebf5!important;background:transparent!important}
+#app #branchTargets .md-target-google>div{display:flex;gap:5px;align-items:baseline}
+#app #branchTargets .md-target-google small{color:#718096!important;font-size:10px!important}
+#app #branchTargets .md-target-google strong{color:#2878e5!important;font-size:11px!important}
+#app #branchTargets .md-target-google .md-target-track{grid-column:1/-1}
+#app #branchTargets .md-target-google .md-target-remaining{grid-column:1/-1}
+
+/* Manager Inputs: one tidy branch row with aligned editable metrics */
+#app #managerInputs .manager-branch-cards{display:flex!important;flex-direction:column!important;gap:0!important}
+#app #managerInputs .admin-manager-inputs .manager-branch-card{
+ display:grid!important;grid-template-columns:minmax(125px,165px) minmax(0,1fr)!important;
+ align-items:center!important;gap:12px!important;aspect-ratio:auto!important;min-height:0!important;
+ padding:8px 10px!important;margin:0!important;border:0!important;border-bottom:1px solid #e3ebf5!important;
+ border-radius:0!important;background:#fff!important;box-shadow:none!important;color:#23344d!important;
+}
+#app #managerInputs .manager-branch-card-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:0}
+#app #managerInputs .manager-branch-card-head strong{color:#1e3555!important;font-size:13px!important}
+#app #managerInputs .manager-branch-card-head small{color:#8292a8!important;font-size:10px!important}
+#app #managerInputs .manager-branch-card-status{display:none!important}
+#app #managerInputs .manager-branch-card-fields{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;align-items:center!important;min-width:0}
+#app #managerInputs .branch-metric{display:grid!important;grid-template-columns:minmax(0,1fr) 28px!important;grid-template-rows:auto auto!important;align-items:center!important;gap:3px 5px!important;min-width:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+#app #managerInputs .branch-metric label{grid-column:1/-1!important;display:block!important;color:#718096!important;font-size:10px!important;line-height:1.25!important;white-space:normal!important}
+#app #managerInputs .branch-metric input{grid-column:1!important;width:100%!important;min-width:0!important;height:31px!important;min-height:31px!important;padding:4px 7px!important;background:#f8fbff!important;color:#243954!important;border:1px solid #dce7f5!important;border-radius:7px!important;font-size:12px!important}
+#app #managerInputs .branch-metric input:disabled{background:#f3f7fc!important;color:#52647d!important;opacity:1!important}
+#app #managerInputs .branch-metric .icon-edit{grid-column:2!important;grid-row:2!important;width:27px!important;height:27px!important;min-height:27px!important;padding:3px!important;background:#eaf3ff!important;color:#2878e5!important;border:1px solid #d7e7fb!important}
+#app #managerInputs .branch-metric small{grid-column:1/-1!important;color:#159b68!important;font-size:9px!important;min-height:10px!important}
+#app #managerInputs .branch-metric.target-metric{display:block!important;padding:4px 7px!important;background:#f4f8ff!important;border-radius:7px!important}
+#app #managerInputs .branch-metric.target-metric .manager-daily-target{display:flex!important;flex-direction:column!important;gap:2px!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+#app #managerInputs .branch-metric.target-metric .manager-daily-target span{color:#718096!important;font-size:10px!important}
+#app #managerInputs .branch-metric.target-metric .manager-daily-target strong{color:#2878e5!important;font-size:12px!important}
+#app #managerInputs .branch-metric.target-metric .manager-daily-target small{color:#718096!important}
+
+/* Google monthly targets: slim horizontal rows with clear labels and controls */
+#app #monthlyTargetAdmin .md-google-admin-grid{display:flex!important;flex-direction:column!important;gap:0!important;margin:6px 0 10px!important}
+#app #monthlyTargetAdmin .md-google-admin-row{
+ display:grid!important;grid-template-columns:minmax(130px,190px) minmax(180px,1fr) minmax(180px,1fr)!important;
+ align-items:center!important;gap:12px!important;padding:7px 9px!important;
+ border:0!important;border-bottom:1px solid #e4ecf6!important;border-radius:0!important;background:transparent!important;
+}
+#app #monthlyTargetAdmin .md-google-admin-row strong{color:#1e3555!important;font-size:12px!important}
+#app #monthlyTargetAdmin .md-google-admin-row label{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(75px,130px)!important;align-items:center!important;gap:8px!important;color:#718096!important;font-size:10px!important}
+#app #monthlyTargetAdmin .md-google-admin-row input{height:30px!important;min-height:30px!important;padding:4px 7px!important;background:#fff!important;color:#263b58!important;border:1px solid #dce7f5!important;border-radius:7px!important;font-size:12px!important}
+
+/* Quarter Plan: compact controls and branch selector */
+#app #quarterPlan .md-quarter-plan-panel{padding:12px!important}
+#app #quarterPlan .md-quarter-plan-panel>.panel-titlebar{margin-bottom:6px!important;padding-bottom:6px!important}
+#app #quarterPlan .md-quarter-plan-admin{display:grid!important;grid-template-columns:minmax(260px,1.2fr) minmax(300px,1fr) auto!important;align-items:end!important;gap:10px!important;padding:10px!important;background:#f8fbff!important;border:1px solid #e3ebf5!important;border-radius:10px!important}
+#app #quarterPlan .md-quarter-plan-admin>label{margin:0!important;min-width:0}
+#app #quarterPlan .md-quarter-plan-admin textarea{min-height:58px!important;height:58px!important;resize:vertical!important}
+#app #quarterPlan .md-quarter-plan-visibility{display:grid!important;grid-template-columns:auto 1fr!important;gap:6px 10px!important;align-items:center!important;min-width:0}
+#app #quarterPlan .md-quarter-plan-visibility>strong{font-size:11px!important;color:#52647d!important}
+#app #quarterPlan .md-quarter-branch-grid{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;gap:5px 10px!important;max-height:82px!important;overflow:auto!important;padding:5px!important;background:#fff!important;border:1px solid #e3ebf5!important;border-radius:8px!important}
+#app #quarterPlan .md-quarter-branch-option{display:flex!important;align-items:center!important;gap:4px!important;font-size:10px!important;white-space:nowrap!important}
+#app #quarterPlan #addQuarterPlanPoint{min-width:115px!important;white-space:nowrap!important}
+#app #quarterPlan .md-quarter-plan-list{display:flex!important;flex-direction:column!important;gap:0!important;margin-top:8px!important}
+#app #quarterPlan .md-quarter-plan-item{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto!important;align-items:center!important;gap:8px!important;padding:7px 4px!important;border:0!important;border-bottom:1px solid #e4ecf6!important;border-radius:0!important;background:transparent!important}
+#app #quarterPlan .md-quarter-plan-copy p{margin:0!important;color:#263b58!important;font-size:12px!important;line-height:1.4!important}
+#app #quarterPlan .md-quarter-plan-number{width:23px!important;height:23px!important;border-radius:7px!important;background:#eaf3ff!important;color:#2878e5!important;display:grid!important;place-items:center!important;font-size:11px!important}
+#app #quarterPlan .md-quarter-plan-copy small{color:#8292a8!important;font-size:10px!important}
+#app #quarterPlan .md-quarter-plan-actions{display:flex!important;gap:5px!important}
+#app #quarterPlan .md-quarter-plan-actions button{min-height:28px!important;padding:4px 8px!important}
+#app #monthlyTargetAdmin h3{margin:10px 0 5px!important;font-size:14px!important}
+#app #monthlyTargetAdmin .md-target-admin-grid,
+#app #monthlyTargetAdmin .md-quarter-target-grid,
+#app #monthlyTargetAdmin .md-weekly-target-grid{gap:5px!important;margin:6px 0!important}
+#app #monthlyTargetAdmin .md-target-admin-row,
+#app #monthlyTargetAdmin .md-quarter-target-row,
+#app #monthlyTargetAdmin .md-weekly-target-row{padding:6px 8px!important;border:0!important;border-bottom:1px solid #e4ecf6!important;border-radius:0!important;background:transparent!important}
+#app #monthlyTargetAdmin .md-target-admin-row span,
+#app #monthlyTargetAdmin .md-quarter-target-row span,
+#app #monthlyTargetAdmin .md-weekly-target-row strong{color:#1e3555!important;font-size:11px!important}
+#app #monthlyTargetAdmin .md-target-admin-row input,
+#app #monthlyTargetAdmin .md-quarter-target-row input,
+#app #monthlyTargetAdmin .md-weekly-target-row input{height:30px!important;min-height:30px!important;padding:4px 7px!important;background:#fff!important;color:#263b58!important;border:1px solid #dce7f5!important;border-radius:7px!important}
+
+/* Branch comparison: smaller, brighter progress lines */
+#app #visuals .md-branch-compare-row{min-height:42px!important;padding:6px 8px!important;gap:12px!important;border:0!important;border-bottom:1px solid #e4ecf6!important;border-radius:0!important;background:transparent!important}
+#app #visuals .md-branch-compare-name strong{color:#1e3555!important;font-size:12px!important}
+#app #visuals .md-branch-compare-name span{color:#8292a8!important;font-size:10px!important}
+#app #visuals .md-branch-compare-value{color:#263b58!important;font-size:12px!important}
+#app #visuals .md-branch-compare-bar{height:8px!important;background:#e8eff8!important;border-radius:20px!important}
+#app #visuals .md-branch-compare-bar i{background:linear-gradient(90deg,#398cf0,#7cb9fa)!important;border-radius:20px!important}
+
+@media(max-width:1100px){
+ #app #branchTargets .md-target-card{grid-template-columns:120px minmax(180px,1fr)!important;grid-template-areas:"head numbers" "head track" "head remaining" "google google"!important}
+ #app #branchTargets .md-target-google{border-inline-start:0!important;border-top:1px solid #e3ebf5!important;padding:6px 0 0!important}
+ #app #managerInputs .admin-manager-inputs .manager-branch-card{grid-template-columns:110px minmax(0,1fr)!important}
+ #app #managerInputs .manager-branch-card-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app #quarterPlan .md-quarter-plan-admin{grid-template-columns:1fr 1fr!important}
+ #app #quarterPlan #addQuarterPlanPoint{grid-column:1/-1}
+}
+@media(max-width:650px){
+ #app #branchTargets .md-target-card{grid-template-columns:1fr!important;grid-template-areas:"head" "numbers" "track" "remaining" "google"!important;gap:5px!important}
+ #app #managerInputs .admin-manager-inputs .manager-branch-card{grid-template-columns:1fr!important;gap:6px!important}
+ #app #managerInputs .manager-branch-card-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #app #monthlyTargetAdmin .md-google-admin-row{grid-template-columns:1fr!important;gap:5px!important}
+ #app #monthlyTargetAdmin .md-google-admin-row label{grid-template-columns:1fr minmax(80px,110px)!important}
+ #app #quarterPlan .md-quarter-plan-admin{grid-template-columns:1fr!important}
+}
