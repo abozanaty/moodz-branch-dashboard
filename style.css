@@ -2050,3 +2050,60 @@ body.users-page #app .wrap{padding:14px clamp(12px,2.2vw,30px)!important}
  #usersModal .user-branch-grid{grid-template-columns:1fr}
  #usersModal .branch-manager-edit-row{grid-template-columns:minmax(0,1fr) auto}
 }
+
+
+/* User management page — final responsive alignment */
+body.users-page{background:var(--md-bg)!important;color:var(--md-text)!important}
+body.users-page #usersModal{position:relative!important;inset:auto!important;z-index:1!important;display:block!important;width:100%!important;min-height:100vh!important;padding:clamp(10px,2vw,24px)!important;background:transparent!important;overflow:visible!important}
+body.users-page #usersModal .users-panel{width:min(1320px,100%)!important;max-width:1320px!important;margin:0 auto!important;padding:clamp(14px,2vw,24px)!important;box-sizing:border-box!important;overflow:visible!important}
+#usersModal .users-heading{display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;padding:0 0 12px!important}
+#usersModal .users-heading>div{min-width:0!important}
+#usersModal .users-heading h2{margin:0!important;font-size:clamp(18px,2vw,24px)!important;line-height:1.35!important}
+#usersModal .users-heading .note{margin:3px 0 0!important;font-size:11px!important}
+#usersModal .users-toolbar{display:flex!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;margin:12px 0 8px!important}
+#usersModal .users-toolbar h3{margin:0!important;font-size:14px!important}
+#usersModal #usersList{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important}
+#usersModal .user-list-row{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;justify-content:stretch!important;gap:9px!important;min-width:0!important;margin:0!important;padding:11px 12px!important;border:1px solid var(--md-border)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(27,32,44,.97),rgba(20,24,34,.98))!important;box-shadow:0 5px 16px rgba(0,0,0,.12)!important}
+#usersModal .user-list-info{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;width:100%!important;min-width:0!important}
+#usersModal .user-list-info>strong{display:block!important;color:var(--md-text)!important;font-size:14px!important;font-weight:800!important;line-height:1.4!important;overflow-wrap:anywhere!important}
+#usersModal .user-list-info .muted{display:block!important;color:var(--md-muted)!important;font-size:10px!important;line-height:1.5!important;overflow-wrap:anywhere!important;word-break:break-word!important}
+#usersModal .user-branch-summary{display:block!important;margin:2px 0 0!important;color:#aeb6c5!important;font-size:10px!important;line-height:1.55!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#usersModal .user-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;width:100%!important;margin:0!important}
+#usersModal .user-actions button{display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;min-height:34px!important;margin:0!important;padding:6px 5px!important;white-space:normal!important;text-align:center!important;font-size:10px!important;line-height:1.25!important;border-radius:8px!important}
+#usersModal .user-actions [data-delete-user]{color:#ff8797!important;border-color:#69404b!important}
+#usersModal hr{margin:14px 0!important;border-color:var(--md-border)!important}
+#usersModal .branch-manager-settings{margin:0!important}
+#usersModal #branchManagersGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 16px!important}
+#usersModal .branch-manager-edit-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:6px 8px!important;min-width:0!important;padding:7px 0!important}
+#usersModal .branch-manager-edit-row label{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important;min-width:0!important;font-size:11px!important}
+#usersModal .branch-manager-edit-row input{width:100%!important;min-width:0!important;height:34px!important;padding:7px 9px!important}
+#usersModal .branch-manager-edit-row button{min-height:34px!important;padding:6px 12px!important;font-size:10px!important}
+#usersModal .branch-manager-edit-row small{grid-column:1/-1!important;min-height:0!important;font-size:10px!important}
+#usersModal #userAdminForm{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px 12px!important;margin-top:8px!important}
+#usersModal #userAdminForm>label{display:block!important;min-width:0!important;margin:3px 0 -4px!important;font-size:11px!important}
+#usersModal #userAdminForm>input,#usersModal #userAdminForm>select,#usersModal #userAdminForm>#passwordWrap{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#usersModal #userAdminForm>#passwordWrap{grid-column:1/-1!important}
+#usersModal #userAdminForm>#branchChoices,#usersModal #userAdminForm>.row{grid-column:1/-1!important;min-width:0!important}
+#usersModal .user-branch-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+#usersModal .branch-permission{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(100px,.75fr)!important;gap:6px!important;min-width:0!important;padding:6px!important}
+#usersModal .branch-check{min-width:0!important;font-size:10px!important;line-height:1.35!important}
+#usersModal .branch-permission select{width:100%!important;min-width:0!important;padding:6px!important;font-size:10px!important}
+#usersModal #userAdminForm>.row{display:flex!important;flex-wrap:wrap!important;gap:7px!important;margin-top:5px!important}
+#usersModal #userAdminForm>.row button{flex:1 1 150px!important;min-height:37px!important}
+@media(max-width:760px){
+ body.users-page #usersModal{padding:8px!important}
+ #usersModal .users-panel{padding:12px!important}
+ #usersModal #usersList{grid-template-columns:minmax(0,1fr)!important}
+ #usersModal #branchManagersGrid{grid-template-columns:minmax(0,1fr)!important}
+ #usersModal .users-heading{align-items:flex-start!important}
+ #usersModal .user-list-row{padding:10px!important}
+ #usersModal .user-actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ #usersModal #userAdminForm{grid-template-columns:minmax(0,1fr)!important}
+ #usersModal #userAdminForm>*{grid-column:1/-1!important}
+ #usersModal .user-branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:390px){
+ #usersModal .user-actions button{font-size:9px!important;padding:6px 3px!important}
+ #usersModal .user-branch-grid{grid-template-columns:minmax(0,1fr)!important}
+ #usersModal .users-toolbar{align-items:flex-start!important}
+}
