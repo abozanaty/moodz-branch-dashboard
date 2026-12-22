@@ -1374,3 +1374,147 @@ body:has(#login) #login label{color:#52647d!important}
 body:has(#login) #login input{background:#fff!important;color:#17243a!important;border:1px solid #d5e1f0!important}
 body:has(#login) #login .primary{background:linear-gradient(120deg,#398cf0,#216bd3)!important;color:#fff!important;border:0!important}
 body:has(#login) #login .language-toggle{background:#f0f6ff!important;color:#195fc2!important;border:1px solid #dce7f5!important}
+
+
+/* Corrective visual pass: readable light surfaces, compact hierarchy */
+body.creative-executive #app .md-header-date{
+ background:#eaf3ff!important;color:#315f9e!important;
+ border:1px solid #dce7f5!important;border-radius:10px!important;
+ margin:8px 0 12px!important;padding:8px 14px!important;
+}
+body.creative-executive #app .md-progress-hero{
+ background:#fff!important;color:#17243a!important;
+ border:1px solid #dce7f5!important;border-radius:16px!important;
+ box-shadow:0 4px 14px rgba(34,78,132,.045)!important;
+ padding:14px 16px!important;margin:8px 0 12px!important;
+}
+body.creative-executive #app .md-progress-hero *{color:#17243a}
+body.creative-executive #app .md-performance-filter{
+ display:flex!important;align-items:end!important;gap:9px!important;flex-wrap:wrap!important;
+ margin:0 0 10px!important;padding:0 0 9px!important;border-bottom:1px solid #e7eef8!important;
+}
+body.creative-executive #app .md-progress-metrics{
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin-top:8px!important;
+}
+body.creative-executive #app .md-progress-metrics article{
+ min-width:0!important;padding:12px 14px!important;
+ background:#f5f9ff!important;border:1px solid #dce7f5!important;border-radius:12px!important;
+}
+body.creative-executive #app .md-progress-metrics small,
+body.creative-executive #app .md-progress-metrics span{color:#65758c!important;font-size:12px!important}
+body.creative-executive #app .md-progress-metrics strong{
+ color:#195fc2!important;font-size:clamp(28px,3vw,40px)!important;margin:5px 0!important;line-height:1.1!important;
+}
+body.creative-executive #app .md-hero-track{height:7px!important;background:#dce7f5!important;margin:8px 0!important}
+body.creative-executive #app .md-hero-track i{background:linear-gradient(90deg,#2878e5,#65aaf4)!important}
+body.creative-executive #app .md-checklist-panel{
+ background:#fff!important;color:#17243a!important;border:1px solid #dce7f5!important;border-radius:14px!important;padding:12px!important;
+}
+body.creative-executive #app .md-checklist-panel .panel-titlebar{background:transparent!important}
+body.creative-executive #app .md-checklist-branch{
+ background:#f7faff!important;border:1px solid #dce7f5!important;border-radius:10px!important;
+ margin:0!important;overflow:hidden!important;
+}
+body.creative-executive #app .md-checklist-branch summary{
+ background:#edf4ff!important;color:#315f9e!important;padding:10px 12px!important;
+ font-weight:700!important;cursor:pointer!important;
+}
+body.creative-executive #app .md-checklist-branch summary span{color:#315f9e!important}
+body.creative-executive #app .md-check-items{background:#fff!important;padding:8px 10px!important}
+body.creative-executive #app .md-check-item{
+ display:flex!important;align-items:center!important;gap:8px!important;
+ padding:7px 5px!important;border-bottom:1px solid #edf2f8!important;color:#344761!important;
+}
+body.creative-executive #app .md-check-item span{color:#344761!important}
+body.creative-executive #app .md-check-progress{
+ background:#dcecff!important;color:#195fc2!important;border-radius:99px!important;padding:3px 8px!important;
+}
+body.creative-executive #app .md-quarter-plan-panel,
+body.creative-executive #app .md-quarter-plan-admin,
+body.creative-executive #app .md-quarter-plan-item,
+body.creative-executive #app .md-weekly-target-row,
+body.creative-executive #app .md-quarter-target-row{
+ background:#fff!important;color:#17243a!important;border:1px solid #dce7f5!important;
+ border-radius:11px!important;box-shadow:none!important;
+}
+body.creative-executive #app .md-quarter-plan-panel>.panel-titlebar,
+body.creative-executive #app .md-quarter-plan-panel .panel-titlebar{
+ background:#edf4ff!important;color:#315f9e!important;border-radius:9px!important;padding:9px 11px!important;
+}
+body.creative-executive #app .md-quarter-plan-panel .panel-titlebar *,
+body.creative-executive #app .md-quarter-plan-item *,
+body.creative-executive #app .md-quarter-plan-admin *,
+body.creative-executive #app .md-weekly-target-row *,
+body.creative-executive #app .md-quarter-target-row *{color:#344761!important}
+body.creative-executive #app .md-target-period-controls select,
+body.creative-executive #app .md-target-period-controls input{
+ background:#fff!important;color:#17243a!important;border:1px solid #d5e1f0!important;
+}
+body.creative-executive #app .md-admin-check-row{
+ background:#f7faff!important;border:1px solid #dce7f5!important;border-radius:9px!important;
+ padding:8px 10px!important;margin:5px 0!important;
+}
+body.creative-executive #app .md-admin-check-row span{color:#344761!important}
+body.creative-executive #app .md-branch-compare-row{
+ background:#fff!important;border:1px solid #e1eaf6!important;border-radius:9px!important;
+}
+body.creative-executive #app .md-branch-compare-name strong,
+body.creative-executive #app .md-branch-compare-value{color:#17243a!important}
+body.creative-executive #app .md-branch-compare-name span{color:#718096!important}
+body.creative-executive #app .manager-branch-cards{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;align-items:stretch!important;overflow:visible!important;padding:0!important;
+}
+body.creative-executive #app .manager-branch-card{
+ min-width:0!important;aspect-ratio:auto!important;width:100%!important;max-width:none!important;
+ padding:12px!important;margin:0!important;display:flex!important;flex-direction:column!important;gap:10px!important;
+ background:#fff!important;color:#17243a!important;border:1px solid #dce7f5!important;
+ border-radius:12px!important;box-shadow:0 3px 10px rgba(34,78,132,.04)!important;
+}
+body.creative-executive #app .manager-branch-card-head{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+ padding-bottom:8px!important;border-bottom:1px solid #e7eef8!important;
+}
+body.creative-executive #app .manager-branch-card-head strong{display:block!important;color:#195fc2!important;font-size:14px!important}
+body.creative-executive #app .manager-branch-card-head small{display:block!important;color:#718096!important;font-size:11px!important;margin-top:2px!important}
+body.creative-executive #app .manager-branch-card-status{
+ background:#eaf3ff!important;color:#2878e5!important;border-radius:99px!important;padding:4px 8px!important;font-size:10px!important;
+}
+body.creative-executive #app .manager-branch-card-fields{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:start!important;
+}
+body.creative-executive #app .manager-branch-card .branch-metric{
+ min-width:0!important;display:grid!important;grid-template-columns:minmax(0,1fr) 30px!important;
+ gap:5px!important;align-items:end!important;padding:8px!important;
+ background:#f8fbff!important;border:1px solid #e3edf8!important;border-radius:9px!important;
+}
+body.creative-executive #app .manager-branch-card .branch-metric label{
+ display:flex!important;flex-direction:column!important;gap:5px!important;
+ color:#52647d!important;font-size:11px!important;font-weight:650!important;
+}
+body.creative-executive #app .manager-branch-card .branch-metric input{
+ min-width:0!important;width:100%!important;height:34px!important;min-height:34px!important;
+ padding:5px 7px!important;background:#fff!important;color:#17243a!important;border:1px solid #d5e1f0!important;
+}
+body.creative-executive #app .manager-branch-card .icon-edit{
+ width:28px!important;height:28px!important;min-height:28px!important;flex:0 0 28px!important;
+ background:#eaf3ff!important;color:#2878e5!important;border:1px solid #cfe1f8!important;border-radius:7px!important;
+}
+body.creative-executive #app .manager-branch-card .branch-metric small{
+ grid-column:1/-1!important;color:#159b68!important;font-size:10px!important;min-height:12px!important;
+}
+body.creative-executive #app .manager-branch-card .target-metric{
+ display:block!important;grid-column:1/-1!important;background:#edf5ff!important;
+}
+body.creative-executive #app .manager-branch-card .target-metric .manager-daily-target{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+ background:transparent!important;color:#315f9e!important;
+}
+body.creative-executive #app .manager-branch-card .target-metric .manager-daily-target strong{color:#195fc2!important;font-size:14px!important}
+body.creative-executive #app .admin-manager-table-wrap{display:none!important}
+@media(max-width:1100px){body.creative-executive #app .manager-branch-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:680px){
+ body.creative-executive #app .md-progress-metrics{grid-template-columns:1fr!important}
+ body.creative-executive #app .manager-branch-cards{grid-template-columns:1fr!important}
+ body.creative-executive #app .manager-branch-card-fields{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
