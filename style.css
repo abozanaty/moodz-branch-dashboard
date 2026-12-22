@@ -1782,3 +1782,32 @@ body.creative-executive #app .admin-manager-table-wrap{display:none!important}
  #app #managerInputs .admin-manager-inputs .manager-branch-card-head{grid-column:1!important;grid-row:1/3!important}
  #app #managerInputs .admin-manager-inputs .manager-branch-card-fields>.branch-metric{min-width:0!important}
 }
+
+
+/* Manager Inputs true compact table: exactly one branch per horizontal row */
+#app #managerInputs .manager-input-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;margin:0!important}
+#app #managerInputs table.manager-input-table{width:100%!important;min-width:920px!important;border-collapse:collapse!important;table-layout:fixed!important;background:#fff!important;font-size:12px!important}
+#app #managerInputs .manager-input-table thead th{padding:8px 10px!important;background:#f0f6ff!important;color:#536a86!important;font-size:10px!important;font-weight:750!important;text-align:right!important;border:0!important;border-bottom:1px solid #dce7f5!important;white-space:nowrap!important}
+#app #managerInputs .manager-input-table tbody tr{height:66px!important;background:#fff!important}
+#app #managerInputs .manager-input-table tbody tr:nth-child(even){background:#fbfdff!important}
+#app #managerInputs .manager-input-table tbody th,
+#app #managerInputs .manager-input-table tbody td{padding:7px 10px!important;vertical-align:middle!important;border:0!important;border-bottom:1px solid #e5edf7!important;text-align:right!important;min-width:0!important}
+#app #managerInputs .manager-input-table tbody th{width:145px!important}
+#app #managerInputs .manager-input-table tbody th strong{display:block!important;color:#203754!important;font-size:12px!important}
+#app #managerInputs .manager-input-table tbody th small{display:block!important;color:#8797aa!important;font-size:10px!important;margin-top:3px!important}
+#app #managerInputs .manager-input-table .branch-metric{display:grid!important;grid-template-columns:minmax(0,1fr) 25px!important;grid-template-rows:auto 30px!important;gap:3px 5px!important;align-items:center!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#app #managerInputs .manager-input-table .branch-metric label{grid-column:1/-1!important;grid-row:1!important;display:block!important;color:#74869c!important;font-size:9px!important;line-height:1.15!important;margin:0!important}
+#app #managerInputs .manager-input-table .branch-metric label input{grid-column:1!important;grid-row:2!important;display:block!important;width:100%!important;min-width:0!important;height:29px!important;min-height:29px!important;padding:3px 6px!important;border:1px solid #dce7f5!important;border-radius:6px!important;background:#f7faff!important;color:#203754!important;font-size:11px!important}
+#app #managerInputs .manager-input-table .branch-metric .icon-edit{grid-column:2!important;grid-row:2!important;width:24px!important;height:24px!important;min-height:24px!important;padding:2px!important;margin:0!important;background:#edf5ff!important;color:#2878e5!important;border:1px solid #dce9fa!important;border-radius:6px!important}
+#app #managerInputs .manager-input-table .branch-metric small{grid-column:1/-1!important;grid-row:3!important;font-size:9px!important;line-height:1.1!important;color:#159b68!important}
+#app #managerInputs .manager-input-table .branch-metric.target-metric{display:flex!important;flex-direction:column!important;gap:2px!important;padding:5px 7px!important;border:1px solid #e3ecf8!important;border-radius:6px!important;background:#f6f9fe!important}
+#app #managerInputs .manager-input-table .branch-metric.target-metric .branch-metric-label{font-size:9px!important;color:#74869c!important}
+#app #managerInputs .manager-input-table .manager-daily-target{display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important;margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important}
+#app #managerInputs .manager-input-table .manager-daily-target span{display:none!important}
+#app #managerInputs .manager-input-table .manager-daily-target strong{font-size:11px!important;color:#2878e5!important}
+#app #managerInputs .manager-input-table .manager-daily-target small{font-size:9px!important;color:#74869c!important}
+#app #managerInputs .manager-input-table tbody td:nth-child(2){width:18%}
+#app #managerInputs .manager-input-table tbody td:nth-child(3){width:17%}
+#app #managerInputs .manager-input-table tbody td:nth-child(4){width:20%}
+#app #managerInputs .manager-input-table tbody td:nth-child(5){width:20%}
+@media(max-width:900px){#app #managerInputs .manager-input-table{min-width:820px!important}}
