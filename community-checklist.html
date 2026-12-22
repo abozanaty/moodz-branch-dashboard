@@ -34,6 +34,27 @@ th{background:#eaf3ff!important;color:#315f9e!important}
 td,th{border-color:#e4ecf6!important}
 .toast{background:#1e3555!important;color:#fff!important}
 
+
+/* Compact Community Manager workspace — matching M-Daily */
+html,body{background:#f4f8ff!important;color:#17243a!important}
+.wrap{max-width:none!important;width:100%!important;padding:12px clamp(10px,1.5vw,20px)!important}
+header{padding:12px clamp(12px,2vw,24px)!important;min-height:56px}
+.panel,.stat{padding:11px 13px!important;margin:0 0 8px!important;border-radius:12px!important}
+.grid,.stats,.fields,.filters{gap:8px!important}
+.section-title{font-size:16px!important;margin:0 0 8px!important}
+h1{font-size:20px!important}
+label{font-size:12px!important;margin:5px 0 3px!important}
+input,select,textarea{min-height:36px!important;padding:7px 9px!important;border-radius:8px!important;font-size:13px!important}
+textarea{min-height:64px!important}
+button{min-height:34px!important;padding:7px 11px!important;border-radius:8px!important;font-size:12px!important}
+button.primary{background:linear-gradient(120deg,#398cf0,#216bd3)!important;color:#fff!important;border-color:#2878e5!important}
+.grid,.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+table{font-size:12px!important}
+th,td{padding:7px 8px!important;line-height:1.35!important}
+@media(max-width:900px){.grid,.stats,.fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid,.stats,.fields,.filters{grid-template-columns:1fr}.wrap{padding:9px!important}.panel,.stat{padding:10px!important}}
+
 </style></head><body>
 <section id="login" class="panel login"><h2>تسجيل الدخول</h2><p class="muted">لوحة متابعة فريق إدارة المجتمع</p><label>البريد الإلكتروني</label><input id="email" type="email" dir="ltr" autocomplete="username"><label>كلمة المرور</label><input id="password" type="password" dir="ltr" autocomplete="current-password"><button class="primary" style="margin-top:14px;width:100%" onclick="signIn()">دخول</button></section>
 <div id="app" class="hidden"><header><div><h1>متابعة فريق إدارة المجتمع</h1><div style="color:#cbd5e1;font-size:12px">التسجيل اليومي وقياس نتائج التفاعل مع العملاء</div></div><div class="row"><span id="who"></span><button onclick="signOut()">خروج</button></div></header>
