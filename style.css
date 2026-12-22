@@ -2107,3 +2107,44 @@ body.users-page #usersModal .users-panel{width:min(1320px,100%)!important;max-wi
  #usersModal .user-branch-grid{grid-template-columns:minmax(0,1fr)!important}
  #usersModal .users-toolbar{align-items:flex-start!important}
 }
+
+
+/* Admin Control Center */
+#app .md-admin-home{display:grid;gap:18px;margin:0 0 18px}
+#app .md-admin-welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:24px 26px;border-radius:20px;background:linear-gradient(120deg,#111c31,#203b5d);color:#fff;box-shadow:0 12px 30px #172b451c}
+#app .md-admin-eyebrow,#app .md-admin-subview-head>div>span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#6bd6c1}
+#app .md-admin-welcome h2{font-size:clamp(22px,3vw,32px);margin:6px 0}
+#app .md-admin-welcome p{margin:0;color:#c4d1e2;font-size:13px}
+#app .md-admin-live{font-size:10px;font-weight:800;white-space:nowrap;color:#7ce2c3}
+#app .md-admin-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:4px 2px}
+#app .md-admin-section-title h3{font-size:17px;margin:0;color:var(--md-text)}
+#app .md-admin-section-title small{font-size:11px;color:var(--md-muted)}
+#app .md-admin-role-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#app .md-admin-role-card{display:grid;grid-template-columns:42px 1fr;align-items:center;column-gap:12px;text-align:start;padding:17px;border:1px solid var(--md-border);border-radius:16px;background:var(--md-card);box-shadow:0 7px 22px #152b4610;cursor:pointer}
+#app .md-admin-role-card .md-admin-card-icon{grid-row:span 3;display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#e7f5f3;color:#078a7a;font-size:23px}
+#app .md-admin-role-card.md-assistant .md-admin-card-icon{background:#fff0e7;color:#d96a2a}
+#app .md-admin-role-card strong{font-size:15px;color:var(--md-text)}
+#app .md-admin-role-card small{font-size:11px;color:var(--md-muted);margin:4px 0}
+#app .md-admin-role-card b{font-size:11px;color:#168d80}
+#app .md-admin-branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#app .md-admin-branch-tile{display:grid;gap:7px;text-align:start;min-width:0;padding:14px;border:1px solid var(--md-border);border-radius:14px;background:var(--md-card);box-shadow:0 5px 16px #152b460c;cursor:pointer}
+#app .md-admin-branch-index{font-size:10px;color:#139987;font-weight:800}
+#app .md-admin-branch-tile strong{font-size:13px;color:var(--md-text);overflow-wrap:anywhere}
+#app .md-admin-branch-tile small{font-size:10px;color:var(--md-muted)}
+#app .md-admin-overview{padding:16px;border:1px solid var(--md-border);border-radius:16px;background:var(--md-card)}
+#app .md-admin-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#app .md-admin-kpi-grid article,#app .md-admin-branch-summary article{display:grid;gap:7px;padding:13px;border:1px solid var(--md-border);border-radius:12px;background:var(--md-surface,#f7f9fc)}
+#app .md-admin-kpi-grid small,#app .md-admin-branch-summary small{font-size:10px;color:var(--md-muted)}
+#app .md-admin-kpi-grid strong{font-size:clamp(14px,1.6vw,20px);color:var(--md-text);overflow-wrap:anywhere}
+#app .md-admin-kpi-grid span{font-size:10px;color:var(--md-muted)}
+#app .md-admin-overview-note{font-size:11px;color:var(--md-muted);margin-top:12px}
+#app .md-admin-subview{display:grid;gap:14px}
+#app .md-admin-subview-head{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;background:var(--md-card);border:1px solid var(--md-border)}
+#app .md-admin-subview-head button{white-space:nowrap}
+#app .md-admin-subview-head h2{font-size:21px;margin:3px 0 0}
+#app .md-admin-coming{padding:26px;border:1px dashed var(--md-border);border-radius:14px;background:var(--md-card)}
+#app .md-admin-coming p{font-size:13px;color:var(--md-muted)}
+#app .md-admin-branch-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#app .md-admin-branch-summary strong{font-size:12px}
+@media(max-width:800px){#app .md-admin-branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .md-admin-kpi-grid,#app .md-admin-branch-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){#app .md-admin-welcome{padding:18px;align-items:flex-start}#app .md-admin-role-grid{grid-template-columns:1fr}#app .md-admin-branch-grid{gap:7px}#app .md-admin-branch-tile{padding:11px}#app .md-admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .md-admin-subview-head{align-items:flex-start;flex-direction:column}}
