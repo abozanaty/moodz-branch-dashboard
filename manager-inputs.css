@@ -25,3 +25,10 @@ body.creative-executive #app #managerInputs .manager-input-row input,body.creati
 body.creative-executive #app #managerInputs .manager-input-row input:disabled{background:#f8f9fb!important;color:#59616d!important}
 body.creative-executive #app #managerInputs table th{background:#f3eef9!important;color:#654b83!important}body.creative-executive #app #managerInputs table td{background:#fff!important;color:#29313d!important}body.creative-executive #app #managerInputs table tr:nth-child(even) td{background:#fafbfc!important}
 body.creative-executive #app #managerInputs .manager-input-panel h2,body.creative-executive #app #managerInputs .manager-input-panel h3{color:#202633!important}
+
+/* Shared typography and gentle motion for manager inputs */
+body.creative-executive #app #managerInputs .manager-input-panel,body.creative-executive #app #managerInputs .manager-input-panel *{font-family:Inter,Tajawal,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif!important}
+body.creative-executive #app #managerInputs button,body.creative-executive #app #managerInputs select,body.creative-executive #app #managerInputs input{transition:background-color 180ms ease,border-color 180ms ease,box-shadow 180ms ease,color 180ms ease!important}
+body.creative-executive #app #managerInputs button{min-height:40px;border-radius:10px!important;font-weight:600!important}
+body.creative-executive #app #managerInputs button:focus-visible,body.creative-executive #app #managerInputs input:focus-visible,body.creative-executive #app #managerInputs select:focus-visible{outline:3px solid rgba(115,82,163,.3)!important;outline-offset:2px!important}
+@media(prefers-reduced-motion:reduce){body.creative-executive #app #managerInputs *,body.creative-executive #app #managerInputs *::before,body.creative-executive #app #managerInputs *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
