@@ -1354,3 +1354,23 @@ body.creative-executive #login .language-toggle{
   background:#f0f6ff!important;color:#195fc2!important;border:1px solid #dce7f5!important;
 }
 @media(max-width:620px){body.creative-executive #login{margin:6vh auto!important;padding:20px!important}}
+
+/* Login page on both dashboard and users/roles routes */
+body:has(#login){
+  min-height:100vh!important;
+  background:radial-gradient(ellipse at 50% 0,rgba(40,120,229,.12),transparent 42%),#f4f8ff!important;
+}
+body:has(#login) #login{
+  width:min(460px,calc(100vw - 28px))!important;max-width:460px!important;
+  margin:9vh auto!important;padding:26px!important;
+  background:#fff!important;color:#17243a!important;
+  border:1px solid #dce7f5!important;border-radius:18px!important;
+  box-shadow:0 14px 42px rgba(34,78,132,.10)!important;
+}
+body:has(#login) #login:before{height:4px!important;background:linear-gradient(90deg,#2878e5,#79b6fb)!important}
+body:has(#login) #login h2{color:#17243a!important;font-size:24px!important}
+body:has(#login) #login p{color:#718096!important}
+body:has(#login) #login label{color:#52647d!important}
+body:has(#login) #login input{background:#fff!important;color:#17243a!important;border:1px solid #d5e1f0!important}
+body:has(#login) #login .primary{background:linear-gradient(120deg,#398cf0,#216bd3)!important;color:#fff!important;border:0!important}
+body:has(#login) #login .language-toggle{background:#f0f6ff!important;color:#195fc2!important;border:1px solid #dce7f5!important}
