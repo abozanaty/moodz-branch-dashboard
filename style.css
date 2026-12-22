@@ -1118,3 +1118,135 @@ body.creative-executive #app .toast{border-radius:12px!important;box-shadow:0 8p
 @media(max-width:900px){body.creative-executive #app .app-nav-link:hover{transform:none}body.creative-executive #app .app-nav-link.is-current{box-shadow:inset 0 -3px #f47768!important}}
 @media(max-width:620px){body.creative-executive #app button,body.creative-executive #app .btn{min-height:42px;padding:10px 13px;font-size:13px}body.creative-executive #app input,body.creative-executive #app select{min-height:44px}body.creative-executive #app table{font-size:12px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}body.creative-executive #app *,body.creative-executive #app *::before,body.creative-executive #app *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* M-Daily light blue SaaS theme — global surface refresh */
+:root{
+  color-scheme:light;
+  --md-bg:#f4f8ff;
+  --md-panel:#ffffff;
+  --md-panel-soft:#f8fbff;
+  --md-border:#dce7f5;
+  --md-text:#17243a;
+  --md-muted:#718096;
+  --md-primary:#2878e5;
+  --md-primary-dark:#195fc2;
+  --md-primary-soft:#eaf3ff;
+  --md-blue:#2878e5;
+  --md-green:#159b68;
+  --md-purple:#7663cf;
+  --md-orange:#e99a35;
+}
+html,body.creative-executive,
+body.creative-executive #app,
+body.creative-executive #app .wrap{
+  background:#f4f8ff!important;color:#17243a!important;
+}
+body.creative-executive{
+  background:radial-gradient(ellipse at 90% 0,rgba(40,120,229,.09),transparent 32%),#f4f8ff!important;
+}
+body.creative-executive #app>header{
+  background:rgba(255,255,255,.96)!important;color:#17243a!important;
+  border:1px solid #e2ebf7!important;border-top:0!important;
+  box-shadow:0 4px 18px rgba(34,78,132,.07)!important;
+}
+body.creative-executive #app>header .sub{color:#718096!important}
+body.creative-executive #app>header button{
+  background:#f5f9ff!important;color:#31445f!important;border-color:#dce7f5!important;
+}
+body.creative-executive #app>header button.primary,
+body.creative-executive #app button.primary{
+  background:linear-gradient(120deg,#398cf0,#216bd3)!important;
+  color:#fff!important;border-color:#2878e5!important;
+  box-shadow:0 4px 10px rgba(40,120,229,.16)!important;
+}
+body.creative-executive #app .app-nav{
+  background:#fff!important;border-color:#dce7f5!important;
+  box-shadow:0 5px 18px rgba(34,78,132,.05)!important;
+}
+body.creative-executive #app .app-nav-link{color:#52647d!important}
+body.creative-executive #app .app-nav-link span{color:#2878e5!important}
+body.creative-executive #app .app-nav-link:hover{background:#f0f6ff!important;color:#195fc2!important}
+body.creative-executive #app .app-nav-link.is-current{
+  background:#eaf3ff!important;color:#195fc2!important;
+  box-shadow:inset -3px 0 #2878e5!important;
+}
+body.creative-executive #app .app-nav-note{
+  background:#f0f6ff!important;color:#235da7!important;border-color:#dceaff!important;
+}
+body.creative-executive #app .app-nav-note small{color:#7188a7!important}
+body.creative-executive #app .panel,
+body.creative-executive #app .stat,
+body.creative-executive #app .record,
+body.creative-executive #app .opening-branch,
+body.creative-executive #app .revenue-branch-card,
+body.creative-executive #app .visual-card,
+body.creative-executive #app .opening-panel{
+  background:#fff!important;color:#17243a!important;border-color:#dce7f5!important;
+  box-shadow:0 5px 18px rgba(34,78,132,.045)!important;
+}
+body.creative-executive #app h1,
+body.creative-executive #app h2,
+body.creative-executive #app h3,
+body.creative-executive #app h4,
+body.creative-executive #app strong{color:#17243a!important}
+body.creative-executive #app p,
+body.creative-executive #app .note,
+body.creative-executive #app .muted,
+body.creative-executive #app label{color:#718096!important}
+body.creative-executive #app input,
+body.creative-executive #app select,
+body.creative-executive #app textarea{
+  background:#fff!important;color:#17243a!important;border-color:#d5e1f0!important;
+}
+body.creative-executive #app input:disabled{background:#f2f6fb!important;color:#718096!important}
+body.creative-executive #app button,
+body.creative-executive #app .btn{
+  background:#fff!important;color:#344761!important;border-color:#d5e1f0!important;
+}
+body.creative-executive #app button:hover,
+body.creative-executive #app .btn:hover{background:#f2f7ff!important;border-color:#a9c9f2!important}
+body.creative-executive #app table{border-color:#e2ebf6!important}
+body.creative-executive #app th{background:#edf4ff!important;color:#315f9e!important}
+body.creative-executive #app td,
+body.creative-executive #app th{border-color:#e4ecf6!important}
+body.creative-executive #app tr:nth-child(even) td{background:#f8fbff!important;color:#344761!important}
+body.creative-executive #app .bar-track{background:#e7effa!important}
+body.creative-executive #app .bar-row i{background:linear-gradient(90deg,#2878e5,#75b2fa)!important}
+body.creative-executive #app .tabs .active,
+body.creative-executive #app .tab.active{background:#2878e5!important;color:#fff!important;border-color:#2878e5!important}
+body.creative-executive #app .toast{background:#1e3555!important;color:#fff!important}
+/* Replace legacy dark blocks, admin tables and nested widgets with light surfaces. */
+body.creative-executive #app [style*="background:#111"],
+body.creative-executive #app [style*="background: #111"],
+body.creative-executive #app [style*="background:#171"],
+body.creative-executive #app [style*="background: #171"],
+body.creative-executive #app [style*="background:#1b"],
+body.creative-executive #app [style*="background: #1b"],
+body.creative-executive #app [style*="background:#20"],
+body.creative-executive #app [style*="background: #20"],
+body.creative-executive #app [style*="background:#25"],
+body.creative-executive #app [style*="background: #25"],
+body.creative-executive #app [style*="background:#29"],
+body.creative-executive #app [style*="background: #29"],
+body.creative-executive #app [style*="background:#2"],
+body.creative-executive #app [style*="background: #2"]{
+  background:#f5f9ff!important;color:#17243a!important;border-color:#dce7f5!important;
+}
+body.creative-executive #app [style*="color:#fff"],
+body.creative-executive #app [style*="color: #fff"],
+body.creative-executive #app [style*="color:white"]{color:#17243a!important}
+body.creative-executive #app .md-quarter-plan-panel{
+  border:1px solid #dce7f5!important;box-shadow:0 5px 18px rgba(34,78,132,.045)!important;
+}
+body.creative-executive #app .md-quarter-plan-panel>.panel-titlebar{
+  background:linear-gradient(110deg,#eaf3ff,#f4f8ff)!important;color:#17243a!important;
+  border-bottom:1px solid #dce7f5!important;
+}
+body.creative-executive #app .md-quarter-plan-panel>.panel-titlebar h3,
+body.creative-executive #app .md-quarter-plan-panel>.panel-titlebar label{color:#17243a!important}
+body.creative-executive #app .md-quarter-plan-number{background:#dcecff!important;color:#195fc2!important}
+body.creative-executive #app .md-quarter-plan-item{background:#f8fbff!important;border-color:#dce7f5!important}
+@media(max-width:900px){
+ body.creative-executive #app .app-nav-link.is-current{box-shadow:inset 0 -3px #2878e5!important}
+}
