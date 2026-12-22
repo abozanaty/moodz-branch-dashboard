@@ -60,3 +60,43 @@ body.creative-executive #app #managerInputs button:focus-visible,body.creative-e
 #app #managerInputs .admin-manager-table .manager-daily-target small{color:#d2d4da!important;font-size:10px!important}
 #app #managerInputs .admin-manager-table .manager-daily-target strong{color:#fff!important;font-size:13px!important;overflow-wrap:anywhere}
 @media(max-width:700px){#app #managerInputs .admin-manager-table thead th:first-child,#app #managerInputs .admin-manager-table tbody th{width:150px!important;min-width:150px!important;max-width:150px!important}#app #managerInputs .admin-manager-table{min-width:1050px!important}#app #managerInputs .admin-manager-inputs{padding:10px!important}}
+
+
+/* M-Daily blue light theme: Manager Inputs and admin comparison table */
+body.creative-executive #app #managerInputs .manager-input-panel,
+body.creative-executive #app #managerInputs .manager-input-row,
+body.creative-executive #app #managerInputs .admin-manager-table-wrap{
+  background:#fff!important;border-color:#dce7f5!important;color:#17243a!important;
+  box-shadow:0 4px 16px rgba(34,78,132,.045)!important;
+}
+body.creative-executive #app #managerInputs .manager-input-row input,
+body.creative-executive #app #managerInputs .manager-input-row select{
+  background:#fff!important;color:#17243a!important;border-color:#d5e1f0!important;
+}
+body.creative-executive #app #managerInputs table th,
+body.creative-executive #app #managerInputs .admin-manager-table thead th{
+  background:#eaf3ff!important;color:#315f9e!important;border-color:#dce7f5!important;
+}
+body.creative-executive #app #managerInputs .admin-manager-table tbody tr:nth-child(odd) td,
+body.creative-executive #app #managerInputs .admin-manager-table tbody tr:nth-child(even) td,
+body.creative-executive #app #managerInputs .admin-manager-table tbody tr:nth-child(odd) th,
+body.creative-executive #app #managerInputs .admin-manager-table tbody tr:nth-child(even) th{
+  background:#fff!important;color:#344761!important;border-color:#e4ecf6!important;
+}
+body.creative-executive #app #managerInputs .admin-manager-table .admin-manager-name,
+body.creative-executive #app #managerInputs .admin-manager-table .manager-daily-target strong{
+  color:#195fc2!important;
+}
+body.creative-executive #app #managerInputs .admin-manager-table .branch-metric label,
+body.creative-executive #app #managerInputs .admin-manager-table .manager-daily-target span,
+body.creative-executive #app #managerInputs .admin-manager-table .manager-daily-target small{
+  color:#718096!important;
+}
+body.creative-executive #app #managerInputs .admin-manager-table .manager-daily-target{
+  background:#f0f6ff!important;color:#17243a!important;
+}
+body.creative-executive #app #managerInputs .manager-input-panel h2,
+body.creative-executive #app #managerInputs .manager-input-panel h3{color:#17243a!important}
+body.creative-executive #app #managerInputs .admin-manager-table .branch-metric input{
+  background:#fff!important;color:#17243a!important;border-color:#d5e1f0!important;
+}
