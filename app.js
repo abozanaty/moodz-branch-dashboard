@@ -481,13 +481,9 @@ const englishText=new Map([
  ["＋ إظهار سجلات ","＋ Show records for "],["− إخفاء السجلات","− Hide records"],["تعذر تحميل الداشبورد: ","Dashboard could not load: "]
 ]);
 function makePanelsCollapsible(){
- // Keep each panel's original DOM structure and content intact.
+ // Panels remain permanently expanded. Preserve their original DOM and content wrappers.
  document.querySelectorAll("#app .panel-collapse-toggle").forEach(button=>button.remove());
- document.querySelectorAll("#app .panel-collapse-content").forEach(content=>{
-  const parent=content.parentElement;if(!parent)return;
-  while(content.firstChild)parent.insertBefore(content.firstChild,content);
-  content.remove();
- });
+ document.querySelectorAll("#app .panel-collapse-content").forEach(content=>content.classList.remove("collapsed"));
  document.querySelectorAll("#app .md-panel-collapsed").forEach(panel=>panel.classList.remove("md-panel-collapsed"));
 }
 function applyLanguage(){
