@@ -542,6 +542,7 @@ async function renderMonthlyArchiveAdmin(){
  };
 }
 
+setupWorkspaceNav();
 start();
 setupUserZoom();
 applyLanguage();
