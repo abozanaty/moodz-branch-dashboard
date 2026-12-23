@@ -208,6 +208,7 @@ function exportCommunityCsv(rows){
 
 function renderAdminHome(){
  const home=$("adminHome"),tiles=$("adminBranchTiles");if(!home||profile?.role!=="admin")return;
+ home.classList.remove("hidden");$("adminSubView")?.classList.add("hidden");document.querySelector(".dashboard-content")?.classList.add("hidden");
  const branches=extras.filter(b=>dashboardBranchSettings[b]?.is_visible!==false);
  tiles.innerHTML=branches.map((b,i)=>'<button type="button" class="md-admin-branch-tile" data-admin-branch="'+esc(b)+'"><span class="md-admin-branch-index">'+String(i+1).padStart(2,"0")+'</span><strong>'+esc(b)+'</strong><small>فتح لوحة الفرع →</small></button>').join("");
  const month=egyptDate().slice(0,7),start=month+"-01",end=egyptDate();
