@@ -2148,3 +2148,22 @@ body.users-page #usersModal .users-panel{width:min(1320px,100%)!important;max-wi
 #app .md-admin-branch-summary strong{font-size:12px}
 @media(max-width:800px){#app .md-admin-branch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .md-admin-kpi-grid,#app .md-admin-branch-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#app .md-admin-welcome{padding:18px;align-items:flex-start}#app .md-admin-role-grid{grid-template-columns:1fr}#app .md-admin-branch-grid{gap:7px}#app .md-admin-branch-tile{padding:11px}#app .md-admin-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#app .md-admin-subview-head{align-items:flex-start;flex-direction:column}}
+
+
+/* Dedicated User Management page — same M-Daily design system */
+html:has(body.users-page),body.users-page{min-height:100%;background:var(--md-bg,#f4f8ff)!important;color:var(--md-text,#17202a)!important;font-family:Inter,Tajawal,Tahoma,Arial,sans-serif!important}
+body.users-page #app header,body.users-page #app main,body.users-page #app>.dashboard-content,body.users-page #app .workspace-layout,body.users-page #app .workspace-body,body.users-page #app #adminHome,body.users-page #app #adminSubView{display:none!important}
+body.users-page #app{display:block!important;min-height:100vh}
+body.users-page #usersModal{position:fixed!important;inset:0!important;z-index:9999!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;overflow:auto!important;padding:clamp(12px,2.5vw,32px)!important;background:var(--md-bg,#f4f8ff)!important}
+body.users-page #usersModal .users-panel{width:min(100%,1180px)!important;max-height:none!important;overflow:visible!important;margin:0!important;padding:clamp(16px,2vw,26px)!important;border:1px solid var(--md-border,#dfe7f1)!important;border-radius:20px!important;background:var(--md-card,#fff)!important;color:var(--md-text,#17202a)!important;box-shadow:0 16px 48px #18345218!important}
+body.users-page #usersModal .users-heading{padding-bottom:16px!important;border-bottom:1px solid var(--md-border,#e2e8f0)!important;align-items:center!important}
+body.users-page #usersModal .users-heading h2{font-size:clamp(20px,2.2vw,27px)!important;color:var(--md-text,#17202a)!important}
+body.users-page #usersModal .users-heading .note,body.users-page #usersModal .note{color:var(--md-muted,#68778b)!important}
+body.users-page #usersModal .users-toolbar{margin:18px 0 10px!important}
+body.users-page #usersModal .users-toolbar h3,body.users-page #usersModal #userFormTitle,body.users-page #usersModal .branch-manager-settings h3{color:var(--md-text,#17202a)!important;font-size:15px!important}
+body.users-page #usersModal .user-list-row,body.users-page #usersModal .branch-permission,body.users-page #usersModal .branch-manager-edit-row{border-color:var(--md-border,#e2e8f0)!important;background:var(--md-surface,#f7f9fc)!important;border-radius:12px!important}
+body.users-page #usersModal input,body.users-page #usersModal select{background:var(--md-input,#fff)!important;color:var(--md-text,#17202a)!important;border-color:var(--md-border,#d7e0eb)!important;border-radius:10px!important}
+body.users-page #usersModal button{border-radius:10px!important}
+body.users-page #usersModal button.primary{background:linear-gradient(110deg,#ff8955,#ef547c)!important;border:0!important;color:#fff!important}
+body.users-page #usersModal #closeUsers{background:var(--md-surface,#f5f7fb)!important;color:var(--md-text,#17202a)!important;border:1px solid var(--md-border,#dce4ee)!important}
+body.users-page #usersModal hr{border-color:var(--md-border,#e2e8f0)!important}
