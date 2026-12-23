@@ -513,10 +513,20 @@ const englishText=new Map([
  ["＋ إظهار سجلات ","＋ Show records for "],["− إخفاء السجلات","− Hide records"],["تعذر تحميل الداشبورد: ","Dashboard could not load: "]
 ]);
 function makePanelsCollapsible(){
- // Panels remain permanently expanded. Preserve their original DOM and content wrappers.
- document.querySelectorAll("#app .panel-collapse-toggle").forEach(button=>button.remove());
- document.querySelectorAll("#app .panel-collapse-content").forEach(content=>content.classList.remove("collapsed"));
- document.querySelectorAll("#app .md-panel-collapsed").forEach(panel=>panel.classList.remove("md-panel-collapsed"));
+ const root=$("app");if(!root)return;
+ const selector=".dashboard-content .panel, .dashboard-content #openingTimes, .dashboard-content #branchTargets, .dashboard-content #branchChecklist, .dashboard-content #progressHero, .dashboard-content #stats, .dashboard-content #visuals, .dashboard-content #adminTools, .dashboard-content #records";
+ const panels=[...root.querySelectorAll(selector)].filter(p=>!p.closest("#usersModal"));
+ panels.forEach((panel,index)=>{
+  let bar=panel.querySelector(":scope > .panel-titlebar, :scope > .md-generated-titlebar");
+  if(!bar){const heading=panel.querySelector(":scope > h2, :scope > h3, :scope > h4");if(!heading)return;bar=document.createElement("div");bar.className="md-generated-titlebar";panel.insertBefore(bar,heading);bar.appendChild(heading)}
+  let toggle=bar.querySelector(":scope > .panel-collapse-toggle");
+  if(!toggle){toggle=document.createElement("button");toggle.type="button";toggle.className="panel-collapse-toggle";toggle.setAttribute("aria-label","طي اللوحة");toggle.textContent="−";bar.appendChild(toggle)}
+  if(panel.dataset.collapseBound==="1")return;panel.dataset.collapseBound="1";
+  toggle.addEventListener("click",()=>{const collapsed=panel.classList.toggle("md-panel-collapsed");toggle.textContent=collapsed?"+":"−";toggle.setAttribute("aria-label",collapsed?"فتح اللوحة":"طي اللوحة");toggle.setAttribute("aria-expanded",String(!collapsed));});
+ });
+ let all=$("toggleAllPanels");
+ if(!all){all=document.createElement("button");all.id="toggleAllPanels";all.type="button";all.className="panel-collapse-toggle md-toggle-all-panels";all.textContent="−";all.title="طي كل اللوحات";all.setAttribute("aria-label","طي كل اللوحات");(root.querySelector("header .header-actions")||root.querySelector("header")||root).prepend(all)}
+ all.onclick=()=>{const current=[...root.querySelectorAll(selector)].filter(p=>!p.classList.contains("hidden"));const shouldCollapse=current.some(p=>!p.classList.contains("md-panel-collapsed"));current.forEach(p=>{p.classList.toggle("md-panel-collapsed",shouldCollapse);const b=p.querySelector(":scope > .panel-titlebar .panel-collapse-toggle, :scope > .md-generated-titlebar .panel-collapse-toggle");if(b){b.textContent=shouldCollapse?"+":"−";b.setAttribute("aria-expanded",String(!shouldCollapse));b.setAttribute("aria-label",shouldCollapse?"فتح اللوحة":"طي اللوحة")}});all.textContent=shouldCollapse?"+":"−";all.title=shouldCollapse?"فتح كل اللوحات":"طي كل اللوحات";all.setAttribute("aria-label",all.title)};
 }
 function applyLanguage(){
  const en=uiLanguage==="en";
