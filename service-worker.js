@@ -1,5 +1,3 @@
-const CACHE_NAME="m-daily-v97";
-const ASSETS=["./","./index.html","./style.css?v=102","./app.js?v=123","./manager-inputs.css?v=5","./manifest.json","./mdaily-icon.svg"];
-self.addEventListener("install",event=>event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
-self.addEventListener("activate",event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
-self.addEventListener("fetch",event=>{if(event.request.method!=="GET")return;event.respondWith(fetch(event.request).then(response=>{const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));return response}).catch(()=>caches.match(event.request)))});
+/* M-Daily is an online app; never cache authenticated API responses or stale pages. */
+self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate",event=>event.waitUntil((async()=>{const keys=await caches.keys();await Promise.all(keys.filter(k=>k.startsWith("m-daily-")).map(k=>caches.delete(k)));await self.clients.claim()})()));
