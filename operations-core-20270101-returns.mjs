@@ -4,6 +4,7 @@ export const CHANNELS=[['dine_in','داخل الفرع'],['takeaway','تيك أ�
 export const BRANCHES=['MOODZ 1','MOODZ G','MOODZ MD','MOODZ PORTO','BKLN PTS','BKLN TOFFIE','BKLN KORBA','BKLN PARK','BKLN G','BKLN PORTO','NINO JEANS','CALL-CENTER'];
 export const PENALTY_BRANCHES=['BKLN PTS','BKLN TOFFIE','BKLN KORBA','BKLN PARK'];
 export const MOODZ_BRANCHES=BRANCHES.filter(b=>b.startsWith('MOODZ '));
+export const TALABAT_BRANCHES=BRANCHES.filter(b=>b.startsWith('MOODZ ')||b.startsWith('BKLN '));
 export const RETURN_POINTS_PER_ORDER=0.25;
 export const shift=(d,n)=>{const t=new Date(d+'T12:00:00Z');t.setUTCDate(t.getUTCDate()+n);return t.toISOString().slice(0,10)};
 export const monthStart=d=>d.slice(0,7)+'-01';
@@ -41,9 +42,30 @@ function reviewAchievement(branch,days,states,inputs,targets,counts,today){let a
  if(!valid(base)||!valid(end))return null;
  actual+=Math.max(0,Number(end)-Number(base));target+=Number(config.target_count)*part.length/operating.length;
  }return {actual,target,achievement:ratio(actual,target)};}
+export function callCenterAchievement(days,inputs,states){
+ const records=days.map(d=>inputs.find(x=>x.input_date===d));
+ let expected=0,recorded=0,complaints=0,resolved=0;
+ const byBranch={},dailyAverages=[];
+ let completeComplaints=true;
+ for(let i=0;i<days.length;i++){
+  const x=records[i],d=days[i],active=TALABAT_BRANCHES.filter(b=>stateAt(states,b,d)?.active);
+  expected+=active.length;
+  if(!x||!valid(x.complaints)||!valid(x.resolved_complaints)||Number(x.resolved_complaints)>Number(x.complaints))completeComplaints=false;
+  else{complaints+=Number(x.complaints);resolved+=Number(x.resolved_complaints)}
+  const values=[];
+  for(const branch of active){
+   const v=x?.talabat_ratings?.[branch];
+   if(valid(v)&&Number(v)<=5){values.push(Number(v));recorded++;(byBranch[branch]??=[]).push(Number(v))}
+  }
+  if(values.length)dailyAverages.push(values.reduce((a,b)=>a+b,0)/values.length);
+ }
+ const complaintRate=completeComplaints?(complaints===0?1:resolved/complaints):null;
+ const talabatAverage=dailyAverages.length===days.length&&days.length?dailyAverages.reduce((a,b)=>a+b,0)/dailyAverages.length:null;
+ const achievement=complaintRate==null||talabatAverage==null?null:(clamp(complaintRate)+clamp(talabatAverage/5))/2;
+ return {achievement,actual:null,target:null,complaintRate,complaints:completeComplaints?complaints:null,resolved:completeComplaints?resolved:null,talabatAverage,ratingCount:recorded,expectedCount:expected,branchRatings:Object.fromEntries(Object.entries(byBranch).map(([b,v])=>[b,{average:v.reduce((a,n)=>a+n,0)/v.length,count:v.length}]))};
+}
 function serviceAchievement(kind,days,inputs,rules){if(inputs.length!==days.length)return null;const metrics=[['contacts_total','contacts_on_time','contact_goal'],['online_orders','on_time_orders','order_goal'],['complaints','resolved_complaints','complaint_goal']];let rates=[];
  for(const [den,num,goal] of metrics){if(!inputs.every(x=>valid(x[den])&&valid(x[num])))return null;const d=sum(inputs,den),n=sum(inputs,num);if(n>d)return null;if(d===0)continue;if(!valid(rules[goal])||Number(rules[goal])<=0)return null;rates.push(clamp(n/d/(Number(rules[goal])/100)));}
- if(kind==='online'){if(!inputs.every(x=>valid(x.menu_score))||!valid(rules.menu_goal)||Number(rules.menu_goal)<=0)return null;rates.push(clamp(sum(inputs,'menu_score')/inputs.length/Number(rules.menu_goal)));}
  if(!rates.length)return null;return {achievement:rates.reduce((a,b)=>a+b,0)/rates.length,actual:null,target:null};}
 export function computeScores({states,templates,checks,resolutions,inputs,rules,revenue,dailyTargets,monthlyTargets,googleTargets,googleCounts,from,to,today}){
  const checkMap=new Map(checks.map(c=>[c.template_id+'|'+c.check_date,c])),resolutionMap=new Map(resolutions.map(r=>[r.check_id,r]));
@@ -55,13 +77,13 @@ export function computeScores({states,templates,checks,resolutions,inputs,rules,
  let earned=0,possible=0,reviewed=0,groups=0,criticalOpen=0,overdue=0,templateMissing=false;
  for(const day of days){const ts=templatesAt(templates,branch,day).filter(t=>t.frequency==='daily');if(!ts.length)templateMissing=true;for(const t of ts){const c=checkMap.get(t.id+'|'+day),res=c&&resolutionMap.get(c.id);const cr=checkCredit(t,c,res,today);earned+=cr.earned;possible+=Number(t.weight);groups++;if(cr.reviewed)reviewed++;if(cr.critical)criticalOpen++;if(cr.overdue)overdue++;}}
  const checkAch=templateMissing?null:ratio(earned,possible);
- const reviews=kind==='fnb'||kind==='brooklyn'?reviewAchievement(branch,days,states,inputs,googleTargets,googleCounts,today):rule?serviceAchievement(kind,days,ii,rule):null;
+ const reviews=kind==='fnb'||kind==='brooklyn'?reviewAchievement(branch,days,states,inputs,googleTargets,googleCounts,today):kind==='online'?callCenterAchievement(days,ii,states):rule?serviceAchievement(kind,days,ii,rule):null;
  const penalized=PENALTY_BRANCHES.includes(branch),moodz=MOODZ_BRANCHES.includes(branch);let pen=null,waste=null,discount=null,units=null,wasteRatio=null,returnedOrders=null;
  if(rule&&penalized){const ps=days.map(d=>penalty(ii.find(x=>x.input_date===d),rule));if(ps.every(Boolean)){pen=sum(ps,'points')/days.length;waste=sum(ps,'waste');discount=sum(ps,'discount');units=sum(ps,'sold');wasteRatio=ratio(waste+discount,units);}}else if(moodz){const values=days.map(d=>ii.find(x=>x.input_date===d)?.returned_orders),recorded=values.filter(v=>valid(v)&&Number.isInteger(Number(v)));if(recorded.length) returnedOrders=recorded.reduce((a,v)=>a+Number(v),0);if(recorded.length===days.length)pen=returnedOrders*RETURN_POINTS_PER_ORDER;}else if(!penalized)pen=0;
  const salesPts=salesAch!=null&&rule?clamp(salesAch)*Number(rule.sales_weight):null,checkPts=checkAch!=null&&rule?clamp(checkAch)*Number(rule.check_weight):null,thirdPts=reviews?.achievement!=null&&rule?clamp(reviews.achievement)*Number(rule.third_weight):null;
  const base=[salesPts,checkPts,thirdPts].every(x=>x!=null)?salesPts+checkPts+thirdPts:null,score=base!=null&&pen!=null?Math.max(0,Math.min(100,base-pen)):null;
  const channels={};for(const [key] of CHANNELS){const present=ii.filter(x=>valid(x.channel_sales?.[key]));channels[key]=present.length?present.reduce((s,x)=>s+Number(x.channel_sales[key]),0):null;}
- const missing=[];if(!rule)missing.push('إعدادات التقييم');if(salesAch==null)missing.push('المبيعات / التارجت');if(checkAch==null)missing.push('التشيك ليست');if(reviews?.achievement==null)missing.push(kind==='fnb'||kind==='brooklyn'?'Google Reviews':'مؤشرات الخدمة / تارجتاتها');if(pen==null)missing.push(moodz?'عدد الأوردرات المرتجعة (سجّل صفرًا عند عدم وجود مرتجع)':'وحدات البيع والهالك والـ50%');
+ const missing=[];if(!rule)missing.push('إعدادات التقييم');if(salesAch==null)missing.push('المبيعات / التارجت');if(checkAch==null)missing.push('التشيك ليست');if(reviews?.achievement==null){if(kind==='online'){if(reviews?.complaintRate==null)missing.push('الشكاوى المستلمة والمحلولة');if(reviews?.talabatAverage==null)missing.push('تقييم Talabat لكل يوم تشغيل')}else missing.push(kind==='fnb'||kind==='brooklyn'?'Google Reviews':'مؤشرات الخدمة / تارجتاتها');}if(pen==null)missing.push(moodz?'عدد الأوردرات المرتجعة (سجّل صفرًا عند عدم وجود مرتجع)':'وحدات البيع والهالك والـ50%');
  out.push({branch,manager,kind,from:days[0],to:days.at(-1),days:days.length,sales,target,salesAch,checkAch,thirdAch:reviews?.achievement??null,reviews,earned,possible,reviewed,groups,criticalOpen,overdue,waste,discount,units,wasteRatio,returnedOrders,penalty:pen,base,score,salesPts,checkPts,thirdPts,channels,retailDiscountUnits:ii.some(x=>valid(x.retail_discount_units))?sum(ii,'retail_discount_units'):null,retailDiscountSales:ii.some(x=>valid(x.retail_discount_sales))?sum(ii,'retail_discount_sales'):null,retailOfferSales:ii.some(x=>valid(x.retail_offer_sales))?sum(ii,'retail_offer_sales'):null,missing,provisional:days.includes(today)});
  }return out;
 }
