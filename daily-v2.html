@@ -38,7 +38,7 @@ function operationFields(b=selection.branch,kind=state.operating?.kind){
  return fields;
 }
 function canEditOps(){return canEdit()&&["admin","editor"].includes(profile?.role)&&!!state.operating?.active}
-function trackDailyGoogle(){return ["fnb","brooklyn"].includes(state.operating?.kind)&&!!state.operating?.active}
+function trackDailyGoogle(){return (["fnb","brooklyn"].includes(state.operating?.kind)||selection.branch==="NINO JEANS")&&!!state.operating?.active}
 function googleMonthlyEligible(d=selection.date){return (d===today||d===calendar||monthOf(shift(d,1))!==monthOf(d))&&(!state.latestGoogle||state.latestGoogle.input_date<=d)}
 function googleInputValue(){if(!canEditOps()&&googleMonthlyEligible()&&state.g?.actual_count!=null)return state.g.actual_count;return trackDailyGoogle()&&state.ops?.google_count!=null?state.ops.google_count:googleMonthlyEligible()?state.g?.actual_count:null}
 function googleWritable(){return selection.branch!=="CALL-CENTER"&&canEdit()&&(trackDailyGoogle()&&canEditOps()||googleMonthlyEligible())}
@@ -160,6 +160,7 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 (async()=>{try{if(!db)throw Error("تعذر الاتصال بالخدمة");const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await start(data.session);else status("loginStatus","")}catch(e){const msg=String(e?.message||e);if(/refresh token|session missing|invalid.*jwt/i.test(msg)){try{await db.auth.signOut({scope:"local"})}catch{}status("loginStatus","الجلسة السابقة انتهت. سجّل الدخول مرة أخرى.","error")}else status("loginStatus","تعذر التحقق من الجلسة. يمكنك محاولة تسجيل الدخول أو تحديث الصفحة. "+msg,"error")}})();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").then(r=>r.update()).catch(()=>{}));
 </script></body></html>
+
 
 
 
