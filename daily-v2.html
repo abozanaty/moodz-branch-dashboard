@@ -33,8 +33,7 @@ function operationFields(b=selection.branch,kind=state.operating?.kind){
  const fields=[];
  if(b.startsWith("MOODZ "))fields.push(["returned_orders","عدد الأوردرات المرتجعة","1"]);
  if(BROOKLYN_UNITS.has(b))fields.push(["sold_units","إجمالي الوحدات المباعة","1"],["waste_units","وحدات الهالك","1"],["discount50_units","وحدات مباعة بخصم 50%","1"]);
- if(kind==="retail")fields.push(["retail_discount_units","عدد القطع المباعة بخصم","1"],["retail_discount_sales","قيمة مبيعات الخصم (EGP)","0.01"],["retail_offer_sales","قيمة مبيعات العروض (EGP)","0.01"],["retail_offer_note","العروض المباعة / ملاحظات","text"]);
- if(kind==="retail")fields.push(["contacts_total","إجمالي رسائل الصفحة","1"],["contacts_on_time","تم الرد في الموعد","1"],["online_orders","الأوردرات الأونلاين","1"],["on_time_orders","الأوردرات المنجزة في الموعد","1"],["complaints","الشكاوى المستلمة","1"],["resolved_complaints","الشكاوى التي تم حلها","1"]);
+ if(kind==="retail")fields.push(["retail_discount_units","عدد القطع المباعة بخصم","1"],["online_orders","الأوردرات الأونلاين","1"],["retail_offer_note","ملاحظات","text"]);
  if(kind==="online")fields.push(["online_orders","الأوردرات الأونلاين","1"],["complaints","الشكاوى المستلمة","1"],["resolved_complaints","الشكاوى التي تم حلها","1"]);
  return fields;
 }
@@ -81,7 +80,7 @@ if(tab==="daily"&&cm){const r=state.cm||{};$("screen").innerHTML='<section class
 else if(tab==="daily"){
  const r=state.r||{},nino=b==="NINO JEANS",target=state.t?.target_amount,ach=target>0&&r.revenue!=null?Math.round(Number(r.revenue)/Number(target)*100):null;
  const defs=state.operating?.active||state.ops?operationFields():[],ops=state.ops||{};
- const metrics=defs.map(([id,label,step])=>step==="text"?textField(id,label,ops[id]||""):field(id,label,ops[id],step)).join("");
+ const metrics=defs.map(([id,label,step])=>step==="text"?'<label class="field" style="grid-column:1/-1"><span>'+esc(label)+'</span><textarea id="'+id+'" rows="3" placeholder="اكتب ملاحظاتك هنا">'+esc(ops[id]||"")+'</textarea></label>':field(id,label,ops[id],step)).join("");
  const isCallCenter=b==="CALL-CENTER";
  const ratings=ops.talabat_ratings||{};
  const talabat=isCallCenter?'<h3 class="talabat-heading">تقييمات Talabat للفروع (من 5)</h3><div class="talabat-list">'+TALABAT_BRANCHES.map((branch,i)=>'<label class="talabat-row"><span dir="ltr">'+esc(branch)+'</span><input id="talabat_'+i+'" type="number" inputmode="decimal" min="0" max="5" step="0.01" aria-label="'+esc("تقييم Talabat "+branch)+'" value="'+esc(ratings[branch]??"")+'" placeholder="—"></label>').join("")+'</div><p class="note">اترك الفرع فارغًا إذا لم يوجد تقييم. سجّل صفرًا في خانتي الشكاوى عند عدم وجود شكاوى.</p>':'';
@@ -161,5 +160,6 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 (async()=>{try{if(!db)throw Error("تعذر الاتصال بالخدمة");const {data,error}=await db.auth.getSession();if(error)throw error;if(data.session)await start(data.session);else status("loginStatus","")}catch(e){const msg=String(e?.message||e);if(/refresh token|session missing|invalid.*jwt/i.test(msg)){try{await db.auth.signOut({scope:"local"})}catch{}status("loginStatus","الجلسة السابقة انتهت. سجّل الدخول مرة أخرى.","error")}else status("loginStatus","تعذر التحقق من الجلسة. يمكنك محاولة تسجيل الدخول أو تحديث الصفحة. "+msg,"error")}})();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").then(r=>r.update()).catch(()=>{}));
 </script></body></html>
+
 
 
